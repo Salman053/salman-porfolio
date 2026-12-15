@@ -18,7 +18,7 @@ import ScrollToTopButton from "@/components/ui/scroll-to-top-button";
 export default function Page() {
   const { hasScrolled } = useHasScrolled(100);
   return (
-    <main className="relative overflow-x-hidden bg-transparent">
+    <main className="relative overflow-x-clip bg-transparent">
       <MinimalNavbar />
 
       <SectionWrapper id="intro">

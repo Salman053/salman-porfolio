@@ -14,10 +14,13 @@ import {
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
+  useScroll,
   useSpring,
+  useTransform,
   type MotionValue,
   type Variants,
 } from "framer-motion";
+import Image from "next/image";
 import { CursorGlowBackground, useFinePointer } from "../animated/cursor-glow-background";
 
 type Ease = [number, number, number, number];
@@ -154,6 +157,14 @@ export default function HeroText() {
 
   const sectionRef = useRef<HTMLElement>(null);
 
+  // Scroll-driven parallax for the hero portrait.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 180]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 1.08]);
+
   // Pointer signal for the node graph parallax.
   const nx = useMotionValue(0);
   const ny = useMotionValue(0);
@@ -209,6 +220,26 @@ export default function HeroText() {
         targetRef={sectionRef}
         enabled={interactive}
       />
+
+      {/* Hero portrait (scroll parallax) */}
+      <motion.div
+        style={reduce ? undefined : { y: imageY, scale: imageScale }}
+        className="pointer-events-none absolute right-[-6%] top-[10%] z-[1] h-[62%] w-[72%] sm:right-[-2%] sm:w-[58%] md:right-[2%] md:top-[8%] md:h-[82%] md:w-[44%] lg:right-[6%] lg:w-[38%]"
+        aria-hidden="true"
+      >
+        <div className="relative h-full w-full">
+          <Image
+            src="/poses/hero_image.png"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 38vw, (min-width: 768px) 44vw, 72vw"
+            className="object-contain object-bottom opacity-90 [mask-image:radial-gradient(ellipse_75%_85%_at_58%_50%,black_35%,transparent_100%)] md:object-right-bottom"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/30 to-transparent md:via-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/30" />
+        </div>
+      </motion.div>
 
       {/* Node graph, top right */}
       <div
