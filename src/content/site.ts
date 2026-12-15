@@ -70,6 +70,7 @@ export const archiveProjects = [
     images: ["/erp.PNG", "/erp (1).PNG", "/erp (2).PNG", "/erp (3).PNG"],
     colSpan: "md:col-span-2",
     href: "https://erp-product.vercel.app/",
+    caseStudy: "/case_study/case.pdf",
     tags: ["Next.js Core", "PostgreSQL", "Cloud Operations"],
     metrics: { users: "10k+", uptime: "99.9%" },
     year: "2024"
@@ -103,7 +104,7 @@ export const archiveProjects = [
     title: "Health Core",
     category: "Security First",
     description: "HIPAA-compliant health management platform with end-to-end encryption and audit trails.",
-    images: ["/hms (2).PNG","/hms (3).PNG","/hms (4).PNG","/hms (6).PNG"],
+    images: ["/hms (2).PNG", "/hms (3).PNG", "/hms (4).PNG", "/hms (6).PNG"],
     colSpan: "md:col-span-1",
     href: "#",
     tags: ["Security First", "Node.js", "HIPAA"],
@@ -115,14 +116,14 @@ export const archiveProjects = [
     title: "Skills Fusion",
     category: "Real-time",
     description: "Live collaborative learning platform with WebRTC, real-time code execution, and peer reviews.",
-    images: ["/skillsfusion(3).PNG","/skillsfusion(2).PNG","/skillsfusion(1).PNG","/skillsfusion(5).PNG"],
+    images: ["/skillsfusion(3).PNG", "/skillsfusion(2).PNG", "/skillsfusion(1).PNG", "/skillsfusion(5).PNG"],
     colSpan: "md:col-span-1",
     href: "https://skills-fusion-client.vercel.app/",
     tags: ["Real-time", "Firebase", "WebRTC"],
     metrics: { latency: "<50ms" },
     year: "2024"
   },
-  
+
   {
     id: "type-lab",
     title: "Type Lab",

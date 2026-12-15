@@ -6,6 +6,7 @@ export interface Project {
   images: string[];
   colSpan?: string;
   href: string;
+  caseStudy?: string;
   tags: string[];
   metrics?: Record<string, string>;
   year: string;

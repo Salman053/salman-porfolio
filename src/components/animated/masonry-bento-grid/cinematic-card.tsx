@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef, useState, memo, useEffect, useCallback } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
@@ -185,34 +185,47 @@ export const CinematicCard = memo(({
                 </h3>
               </div>
               
-              {hasValidUrl ? (
-                <motion.a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-shrink-0 w-12 h-12 rounded-full border-2 border-border/50 
-                            flex items-center justify-center transition-all duration-500 
-                            hover:bg-foreground hover:text-background hover:scale-110 hover:border-primary/50
-                            focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
-                  aria-label={`View live project: ${project.title}`}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <motion.span 
-                    className="text-xl font-light"
-                    animate={isActive && !reducedMotion ? { x: [0, 6, 0] } : {}}
-                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                    aria-hidden="true"
+              <div className="flex flex-shrink-0 items-center gap-3">
+                {project.caseStudy && (
+                  <motion.a
+                    href={project.caseStudy}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-border/50 px-4 py-2 text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground transition-all duration-300 hover:border-primary/50 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                    aria-label={`View case study: ${project.title}`}
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                   >
-                    →
-                  </motion.span>
-                </motion.a>
-              ) : (
-                <div className="flex-shrink-0 w-12 h-12 rounded-full border-2 border-border/30 
-                                flex items-center justify-center text-muted/30">
-                  <span className="text-xl font-light">→</span>
-                </div>
-              )}
+                    Case Study
+                    <span aria-hidden="true">↗</span>
+                  </motion.a>
+                )}
+
+                {hasValidUrl ? (
+                  <motion.a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-border/50 transition-all duration-500 hover:scale-110 hover:border-primary/50 hover:bg-foreground hover:text-background focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                    aria-label={`View live project: ${project.title}`}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <motion.span
+                      className="text-xl font-light"
+                      animate={isActive && !reducedMotion ? { x: [0, 6, 0] } : {}}
+                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                      aria-hidden="true"
+                    >
+                      →
+                    </motion.span>
+                  </motion.a>
+                ) : (
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-border/30 text-muted/30">
+                    <span className="text-xl font-light">→</span>
+                  </div>
+                )}
+              </div>
             </div>
 
             <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-light max-w-2xl 
@@ -271,3 +284,4 @@ export const CinematicCard = memo(({
 });
 
 CinematicCard.displayName = "CinematicCard";
+
