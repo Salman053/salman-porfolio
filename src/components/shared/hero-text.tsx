@@ -224,7 +224,7 @@ export default function HeroText() {
       {/* Hero portrait (scroll parallax) */}
       <motion.div
         style={reduce ? undefined : { y: imageY, scale: imageScale }}
-        className="pointer-events-none absolute right-[-6%] top-[10%] z-[1] h-[62%] w-[72%] sm:right-[-2%] sm:w-[58%] md:right-[2%] md:top-[8%] md:h-[82%] md:w-[44%] lg:right-[6%] lg:w-[38%]"
+        className="pointer-events-none absolute bottom-0 right-[-10%] z-[1] h-[52%] w-[78%] opacity-55 sm:h-[58%] sm:w-[62%] sm:opacity-70 md:bottom-auto md:right-[2%] md:top-[8%] md:h-[82%] md:w-[44%] md:opacity-100 lg:right-[6%] lg:w-[38%]"
         aria-hidden="true"
       >
         <div className="relative h-full w-full">
@@ -233,11 +233,12 @@ export default function HeroText() {
             alt=""
             fill
             priority
-            sizes="(min-width: 1024px) 38vw, (min-width: 768px) 44vw, 72vw"
-            className="object-contain object-bottom opacity-90 [mask-image:radial-gradient(ellipse_75%_85%_at_58%_50%,black_35%,transparent_100%)] md:object-right-bottom"
+            sizes="(min-width: 1024px) 38vw, (min-width: 768px) 44vw, 78vw"
+            className="object-contain object-bottom [mask-image:radial-gradient(ellipse_70%_80%_at_60%_55%,black_30%,transparent_100%)] md:object-right-bottom md:[mask-image:radial-gradient(ellipse_75%_85%_at_58%_50%,black_35%,transparent_100%)]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/30 to-transparent md:via-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/50 to-transparent md:via-background/20 md:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-transparent md:from-background/20" />
         </div>
       </motion.div>
 
