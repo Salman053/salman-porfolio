@@ -1,10 +1,17 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 
 export const alt = "Muhammad Salman Khan — Full-Stack Web Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const imageBuffer = await readFile(
+    path.join(process.cwd(), "public", "poses", "hero_image.png")
+  );
+  const imageSrc = `data:image/png;base64,${imageBuffer.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -12,160 +19,298 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "row",
-          background: "linear-gradient(135deg, #05070f 0%, #0a0f1e 55%, #111a33 100%)",
           position: "relative",
-          padding: "72px 80px",
-          fontFamily: "sans-serif",
+          backgroundColor: "#0c0c0c",
+          color: "#f5f2ed",
+          padding: "56px 64px",
+          fontFamily: "Georgia, 'Times New Roman', serif",
+          overflow: "hidden",
         }}
       >
-        {/* Decorative glow orb */}
+        {/* Subtle frame */}
         <div
           style={{
             position: "absolute",
-            top: -180,
-            right: -180,
-            width: 560,
-            height: 560,
-            borderRadius: 9999,
-            background:
-              "radial-gradient(circle, rgba(245,197,66,0.28) 0%, rgba(245,197,66,0) 70%)",
-          }}
-        />
-        {/* Bottom amber accent bar */}
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            bottom: 0,
-            width: "100%",
-            height: 10,
-            background: "linear-gradient(90deg, #f5c542 0%, #f5c542 35%, rgba(245,197,66,0) 100%)",
+            top: 24,
+            left: 24,
+            right: 24,
+            bottom: 24,
+            border: "1px solid rgba(245,242,237,0.12)",
+            display: "flex",
           }}
         />
 
-        {/* Left column */}
+        {/* Top accent line */}
         <div
           style={{
+            position: "absolute",
+            top: 24,
+            left: 64,
+            right: 64,
+            height: 1,
+            backgroundColor: "rgba(245,242,237,0.16)",
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            width: "68%",
-            paddingRight: 48,
+          }}
+        />
+
+        {/* Soft ambient glow */}
+        <div
+          style={{
+            position: "absolute",
+            right: 220,
+            top: -40,
+            width: 420,
+            height: 420,
+            borderRadius: 9999,
+            background:
+              "radial-gradient(circle at center, rgba(214, 186, 140, 0.20) 0%, rgba(214, 186, 140, 0) 72%)",
+            display: "flex",
+          }}
+        />
+
+        {/* Portrait */}
+        <div
+          style={{
+            position: "absolute",
+            right: 56,
+            bottom: 24,
+            width: 390,
+            height: 560,
+            display: "flex",
+            overflow: "hidden",
           }}
         >
+          <img
+            src={imageSrc}
+            alt=""
+            width={390}
+            height={560}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "top",
+            }}
+          />
+          {/* Blend portrait into background */}
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              background:
+                "linear-gradient(90deg, #0c0c0c 0%, rgba(12,12,12,0.18) 28%, rgba(12,12,12,0.06) 55%, rgba(12,12,12,0.28) 100%)",
+              display: "flex",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              background:
+                "linear-gradient(180deg, rgba(12,12,12,0.12) 0%, rgba(12,12,12,0.0) 22%, rgba(12,12,12,0.18) 72%, #0c0c0c 100%)",
+              display: "flex",
+            }}
+          />
+        </div>
+
+        {/* Content */}
+        <div
+          style={{
+            position: "relative",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            width: "100%",
+            height: "100%",
+            padding: "28px 20px 18px 20px",
+          }}
+        >
+          {/* Top row */}
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 12,
-              color: "#f5c542",
-              fontSize: 22,
-              letterSpacing: 6,
-              textTransform: "uppercase",
-              marginBottom: 22,
+              justifyContent: "space-between",
+              width: "100%",
             }}
           >
-            <div style={{ width: 44, height: 3, background: "#f5c542" }} />
-            Portfolio · 2026
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+                fontSize: 16,
+                letterSpacing: 5,
+                textTransform: "uppercase",
+                color: "rgba(245,242,237,0.62)",
+                fontFamily: "Arial, Helvetica, sans-serif",
+              }}
+            >
+              <div
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: 9999,
+                  backgroundColor: "#d6ba8c",
+                  display: "flex",
+                }}
+              />
+              Available for new projects
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                fontSize: 16,
+                letterSpacing: 4,
+                textTransform: "uppercase",
+                color: "rgba(245,242,237,0.45)",
+                fontFamily: "Arial, Helvetica, sans-serif",
+              }}
+            >
+              Portfolio / 2026
+            </div>
           </div>
 
-          <div
-            style={{
-              color: "#ffffff",
-              fontSize: 76,
-              fontWeight: 800,
-              lineHeight: 1.05,
-              letterSpacing: -2,
-            }}
-          >
-            Muhammad
-          </div>
-          <div
-            style={{
-              color: "#ffffff",
-              fontSize: 76,
-              fontWeight: 800,
-              lineHeight: 1.05,
-              letterSpacing: -2,
-              marginBottom: 18,
-            }}
-          >
-            Salman Khan
-          </div>
-
-          <div
-            style={{
-              color: "#f5c542",
-              fontSize: 34,
-              fontWeight: 700,
-              marginBottom: 26,
-            }}
-          >
-            Full-Stack Web Developer
-          </div>
-
-          <div
-            style={{
-              color: "#9aa7c7",
-              fontSize: 24,
-              lineHeight: 1.4,
-              marginBottom: 34,
-            }}
-          >
-            Next.js · React · TypeScript · Node.js · Tailwind CSS
-          </div>
-
-          <div style={{ color: "#5b6785", fontSize: 19, letterSpacing: 1 }}>
-            github.com/Salman053
-          </div>
-        </div>
-
-        {/* Right column: code glyph card */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "32%",
-          }}
-        >
+          {/* Main headline */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 280,
-              height: 320,
-              borderRadius: 28,
-              border: "3px solid rgba(245,197,66,0.55)",
-              background: "rgba(245,197,66,0.06)",
-              boxShadow: "0 0 80px rgba(245,197,66,0.15)",
+              marginTop: 18,
+              marginBottom: 18,
+              maxWidth: 760,
             }}
           >
             <div
               style={{
-                color: "#f5c542",
-                fontSize: 128,
-                fontWeight: 800,
-                letterSpacing: -4,
-                lineHeight: 1,
+                display: "flex",
+                fontSize: 26,
+                letterSpacing: 8,
+                textTransform: "uppercase",
+                color: "#d6ba8c",
+                marginBottom: 24,
+                fontFamily: "Arial, Helvetica, sans-serif",
               }}
             >
-              {"</>"}
+              Muhammad Salman Khan
             </div>
+
             <div
               style={{
-                color: "#9aa7c7",
-                fontSize: 18,
-                letterSpacing: 3,
-                marginTop: 22,
-                textTransform: "uppercase",
+                display: "flex",
+                fontSize: 112,
+                lineHeight: 0.92,
+                letterSpacing: -4,
+                color: "#f5f2ed",
               }}
             >
-              Build · Ship · Scale
+              Meet Salman
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                fontSize: 112,
+                lineHeight: 0.92,
+                letterSpacing: -4,
+                color: "#f5f2ed",
+                marginTop: 8,
+              }}
+            >
+              <span
+                style={{
+                  color: "#d6ba8c",
+                  marginRight: 18,
+                  fontFamily: "Arial, Helvetica, sans-serif",
+                  fontWeight: 300,
+                }}
+              >
+                /
+              </span>
+              <span style={{ fontStyle: "italic", color: "rgba(245,242,237,0.72)" }}>
+                Khan
+              </span>
+            </div>
+          </div>
+
+          {/* Bottom row */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+              width: "100%",
+              gap: 32,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: 14,
+                maxWidth: 620,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 28,
+                  lineHeight: 1.3,
+                  color: "rgba(245,242,237,0.84)",
+                }}
+              >
+                Full-stack developer building scalable products and premium digital experiences.
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 17,
+                  letterSpacing: 2,
+                  textTransform: "uppercase",
+                  color: "rgba(245,242,237,0.48)",
+                  fontFamily: "Arial, Helvetica, sans-serif",
+                }}
+              >
+                Next.js / React / TypeScript / Node.js / Laravel
+              </div>
+            </div>
+
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-end",
+                gap: 8,
+                fontFamily: "Arial, Helvetica, sans-serif",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  width: 72,
+                  height: 1,
+                  backgroundColor: "#d6ba8c",
+                  marginBottom: 8,
+                }}
+              />
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 18,
+                  letterSpacing: 2,
+                  color: "rgba(245,242,237,0.56)",
+                }}
+              >
+                github.com/Salman053
+              </div>
             </div>
           </div>
         </div>
